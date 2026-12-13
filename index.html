@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29231d">
+<meta name="description" content="Catering Korzenna w Pcimiu. Przekąski, zimna płyta, sałatki i catering na imprezy rodzinne oraz firmowe.">
+<title>Catering | Kawiarnia & Bistro Korzenna</title>
+
+<style>
+:root {
+  --dark: #29231d;
+  --brown: #554333;
+  --gold: #c69a62;
+  --cream: #f8f5ef;
+  --white: #fff;
+  --text: #39332d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.65;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input, textarea { font: inherit; }
+
+.container {
+  width: min(1150px, 90%);
+  margin: auto;
+}
+
+header {
+  background: var(--dark);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #0002;
+}
+
+.nav {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.logo small {
+  display: block;
+  font: 10px Arial;
+  color: white;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+nav a {
+  font-size: 14px;
+  transition: .2s;
+}
+
+nav a:hover { color: var(--gold); }
+
+.nav-button, .button {
+  background: var(--gold);
+  color: var(--dark);
+  padding: 12px 23px;
+  border-radius: 30px;
+  font-weight: bold;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.nav-button:hover, .button:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 610px;
+  background:
+    linear-gradient(90deg, #211b17ed 0%, #211b17a8 50%, #211b1750 100%),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.hero-content { max-width: 700px; padding: 90px 0; }
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+h1 {
+  font: bold clamp(42px, 7vw, 75px)/1.1 Georgia, serif;
+  margin: 22px 0;
+}
+
+.hero p { font-size: 19px; max-width: 570px; margin-bottom: 30px; }
+
+section { padding: 85px 0; }
+
+.section-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font: bold clamp(32px, 5vw, 46px) Georgia, serif;
+  color: var(--dark);
+  margin: 12px 0;
+}
+
+.section-heading p { color: #777; }
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.category {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 7px 25px #0000000c;
+  transition: .25s;
+}
+
+.category:hover { transform: translateY(-6px); }
+
+.category img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.category-content { padding: 25px; }
+
+.category h3 {
+  font: bold 24px Georgia, serif;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.category ul {
+  padding-left: 20px;
+  color: #666;
+}
+
+.about {
+  background: white;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+h2 {
+  font: bold 42px Georgia, serif;
+  color: var(--dark);
+  margin: 12px 0 20px;
+}
+
+.about p { margin-bottom: 18px; color: #666; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.feature {
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  padding: 25px 15px;
+}
+
+.feature span { font-size: 30px; }
+.feature h3 { margin: 10px 0; color: var(--dark); }
+
+.order {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+}
+
+.order h2 { color: white; }
+.order p { color: #ddd; margin-bottom: 25px; }
+
+.job {
+  background: #eee7dc;
+}
+
+.job-card {
+  background: white;
+  border-radius: 18px;
+  max-width: 850px;
+  margin: auto;
+  padding: 45px;
+  box-shadow: 0 10px 35px #0000000c;
+}
+
+.job-card h2 { font-size: 36px; }
+
+.job-card h3 {
+  color: var(--brown);
+  margin: 22px 0 10px;
+}
+
+.job-card ul { padding-left: 22px; color: #666; }
+
+.job-contact {
+  background: var(--cream);
+  border-left: 4px solid var(--gold);
+  padding: 20px;
+  margin-top: 25px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.contact-info p { margin: 12px 0; }
+
+.contact-form {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+}
+
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.contact-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 35px 0;
+  text-align: center;
+}
+
+footer p { color: #bbb; font-size: 13px; }
+
+.mobile-call {
+  display: none;
+}
+
+@media(max-width: 800px) {
+  .menu-toggle { display: block; }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    background: var(--dark);
+    padding: 25px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  nav.active { display: flex; }
+
+  .nav-button { text-align: center; }
+
+  .categories { grid-template-columns: repeat(2, 1fr); }
+
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+
+  .features { grid-template-columns: 1fr; }
+
+  .hero { min-height: 530px; }
+}
+
+@media(max-width: 520px) {
+  .categories { grid-template-columns: 1fr; }
+
+  section { padding: 60px 0; }
+
+  .job-card { padding: 25px; }
+
+  .logo { font-size: 23px; }
+
+  .mobile-call {
+    display: block;
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 90;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 15px;
+    border-radius: 35px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 4px 20px #0004;
+  }
+
+  footer { padding-bottom: 85px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">
+      KORZENNA
+      <small>KAWIARNIA & BISTRO</small>
+    </a>
+
+    <button class="menu-toggle" aria-label="Otwórz menu"
+      aria-expanded="false" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+      <a href="#home">Strona główna</a>
+      <a href="#catering">Catering</a>
+      <a href="#oferta">Nasza oferta</a>
+      <a href="#praca">Praca</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="nav-button" href="tel:+48792500338">Zamów catering</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">Kawiarnia & Bistro Korzenna</div>
+    <h1>Wyjątkowy smak na każdą okazję</h1>
+    <p>
+      Organizujesz przyjęcie, spotkanie rodzinne lub imprezę firmową?
+      Przygotujemy pyszny catering, który zachwyci Twoich gości.
+    </p>
+    <a class="button" href="#catering">Poznaj nasz catering</a>
+  </div>
+</section>
+
+<section id="catering">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Smacznie i z sercem</div>
+      <h2>Catering Korzenna</h2>
+      <p>
+        Przygotowujemy przekąski i zimną płytę na różne okazje.
+        Możesz zamówić dostawę lub odebrać zamówienie osobiście.
+      </p>
+    </div>
+
+    <div class="categories" id="oferta">
+
+      <article class="category">
+        <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=900&q=80"
+          alt="Przekąski na przyjęcie" loading="lazy">
+        <div class="category-content">
+          <h3>Przekąski na zimno</h3>
+          <ul>
+            <li>Mini tortilla</li>
+            <li>Koreczki</li>
+            <li>Roladki nadziewane</li>
+            <li>Mini kanapeczki</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="category">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80"
+          alt="Przekąski cateringowe" loading="lazy">
+        <div class="category-content">
+          <h3>Przekąski na ciepło</h3>
+          <ul>
+            <li>Przekąski serowe na gorąco</li>
+            <li>Nuggetsy z sosami</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="category">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80"
+          alt="Świeże sałatki" loading="lazy">
+        <div class="category-content">
+          <h3>Sałatki</h3>
+          <ul>
+            <li>Sałatka Gyros</li>
+            <li>Sałatka jarzynowa</li>
+            <li>Sałatka z kurczakiem</li>
+            <li>Sałatka z łososiem</li>
+            <li>Sałatka z szynką parmeńską</li>
+            <li>Sałatka serowa</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="container about-grid">
+    <div>
+      <div class="eyebrow">Dlaczego Korzenna?</div>
+      <h2>Dbamy o smak i wyjątkową atmosferę</h2>
+      <p>
+        W Kawiarni & Bistro Korzenna wierzymy, że dobre jedzenie
+        sprawia, że wspólne chwile stają się jeszcze piękniejsze.
+      </p>
+      <p>
+        Przygotowujemy catering na spotkania rodzinne, przyjęcia
+        i wydarzenia firmowe.
+      </p>
+      <a class="button" href="tel:+48792500338">Zadzwoń i zamów</a>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=85"
+      alt="Jedzenie przygotowane na przyjęcie" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Korzenna</div>
+      <h2>Dlaczego warto nas wybrać?</h2>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <span>🍴</span>
+        <h3>Smaczne jedzenie</h3>
+        <p>Różnorodne przekąski i sałatki.</p>
+      </div>
+      <div class="feature">
+        <span>🚗</span>
+        <h3>Wygodna dostawa</h3>
+        <p>Możliwość dostarczenia zamówienia.</p>
+      </div>
+      <div class="feature">
+        <span>🎉</span>
+        <h3>Na każdą okazję</h3>
+        <p>Catering na spotkania i uroczystości.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order">
+  <div class="container">
+    <div class="eyebrow">Zaplanuj swoje przyjęcie</div>
+    <h2>Ty świętujesz, my przygotowujemy!</h2>
+    <p>Skontaktuj się z nami i zapytaj o catering.</p>
+    <a class="button" href="tel:+48792500338">
+      Zadzwoń: 792 500 338
+    </a>
+  </div>
+</section>
+
+<section class="job" id="praca">
+  <div class="container">
+    <div class="job-card">
+      <div class="eyebrow">Dołącz do naszego zespołu</div>
+      <h2>Szukamy pracownika!</h2>
+      <p>
+        Kawiarnia & Bistro Korzenna w Pcimiu zaprasza do współpracy
+        osobę zainteresowaną pracą w gastronomii.
+      </p>
+
+      <h3>Stanowisko</h3>
+      <p><strong>Pomoc kuchenna / Pracownik gastronomii (K/M)</strong></p>
+
+      <h3>Twoje obowiązki</h3>
+      <ul>
+        <li>Pomoc przy przygotowywaniu potraw i przekąsek.</li>
+        <li>Przygotowywanie składników.</li>
+        <li>Dbanie o czystość stanowiska pracy.</li>
+        <li>Współpraca z zespołem.</li>
+        <li>Pomoc przy realizacji zamówień.</li>
+      </ul>
+
+      <h3>Nasze oczekiwania</h3>
+      <ul>
+        <li>Chęć do pracy i zaangażowanie.</li>
+        <li>Sumienność i odpowiedzialność.</li>
+        <li>Umiejętność pracy w zespole.</li>
+        <li>Doświadczenie w gastronomii będzie atutem.</li>
+      </ul>
+
+      <h3>Co oferujemy?</h3>
+      <ul>
+        <li>Pracę w przyjaznym zespole.</li>
+        <li>Miłą atmosferę.</li>
+        <li>Warunki zatrudnienia do uzgodnienia.</li>
+      </ul>
+
+      <div class="job-contact">
+        <strong>Zainteresowany/a? Zadzwoń!</strong><br>
+        Manager: <a href="tel:+48605970078"><strong>605 970 078</strong></a>
+        <br><br>
+        Kawiarnia & Bistro Korzenna<br>
+        Pcim 1493, 32-432 Pcim
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Zapraszamy do kontaktu</div>
+      <h2>Skontaktuj się z nami</h2>
+      <p>Chętnie odpowiemy na pytania dotyczące cateringu.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Korzenna</h2>
+        <p>📍 Pcim 1493, 32-432 Pcim</p>
+        <p>📞 Zamówienia: <a href="tel:+48792500338">792 500 338</a></p>
+        <p>👤 Manager: <a href="tel:+48605970078">605 970 078</a></p>
+        <p>✉️ Zapraszamy do kontaktu telefonicznego.</p>
+      </div>
+
+      <form class="contact-form" onsubmit="sendEmail(event)">
+        <h3>Zapytaj o catering</h3>
+
+        <label for="name">Imię</label>
+        <input id="name" name="name" required placeholder="Twoje imię">
+
+        <label for="phone">Telefon kontaktowy</label>
+        <input id="phone" name="phone" type="tel" required
+          placeholder="Numer telefonu">
+
+        <label for="message">Wiadomość</label>
+        <textarea id="message" name="message" required
+          placeholder="Napisz, jakiego cateringu potrzebujesz..."></textarea>
+
+        <button class="button" type="submit">Wyślij zapytanie</button>
+        <p style="font-size:12px;margin-top:12px;color:#777">
+          Przycisk otworzy program pocztowy z przygotowaną wiadomością.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo">KORZENNA</div>
+    <p>Kawiarnia & Bistro | Pcim 1493</p>
+    <p>© <span id="year"></span> Kawiarnia & Bistro Korzenna</p>
+  </div>
+</footer>
+
+<a class="mobile-call" href="tel:+48792500338">
+  📞 ZAMÓW CATERING – 792 500 338
+</a>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("navigation");
+  const button = document.querySelector(".menu-toggle");
+  menu.classList.toggle("active");
+  button.setAttribute(
+    "aria-expanded",
+    menu.classList.contains("active")
+  );
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navigation").classList.remove("active");
+    document.querySelector(".menu-toggle")
+      .setAttribute("aria-expanded", "false");
+  });
+});
+
+function sendEmail(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const subject = encodeURIComponent("Zapytanie o catering – Korzenna");
+  const body = encodeURIComponent(
+    "Imię: " + name +
+    "\nTelefon: " + phone +
+    "\nWiadomość: " + message
+  );
+
+  window.location.href =
+    "mailto:?subject=" + subject + "&body=" + body;
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
